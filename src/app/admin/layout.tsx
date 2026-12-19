@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import {
+  getStorageItem,
+  removeStorageItem,
+} from "@/lib/browser-storage";
+import { ADMIN_AUTH_STORAGE_KEY } from "@/lib/demo-auth";
 
 const examNav = [
   { id: "ielts", label: "IELTS" },
@@ -51,12 +56,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const [authed, setAuthed] = useState(() => {
     if (typeof window === "undefined") return false;
-    return sessionStorage.getItem("admin-auth") === "true";
+    return getStorageItem("sessionStorage", ADMIN_AUTH_STORAGE_KEY) === "true";
   });
 
   useEffect(() => {
     if (isLoginPage) return;
-    const ok = sessionStorage.getItem("admin-auth") === "true";
+    const ok = getStorageItem("sessionStorage", ADMIN_AUTH_STORAGE_KEY) === "true";
     if (!ok) {
       router.replace("/login");
     } else {
@@ -65,7 +70,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [isLoginPage, router]);
 
   const handleLogout = () => {
-    sessionStorage.removeItem("admin-auth");
+    removeStorageItem("sessionStorage", ADMIN_AUTH_STORAGE_KEY);
     setAuthed(false);
     router.push("/login");
   };

@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-const ADMIN_EMAIL = "mothukurilohith2@gmail.com";
-const ADMIN_PASSWORD = "Lohith@123";
+import { setStorageItem } from "@/lib/browser-storage";
+import { ADMIN_AUTH_STORAGE_KEY, DEMO_ADMIN } from "@/lib/demo-auth";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -19,8 +18,8 @@ export default function AdminLoginPage() {
     setError("");
 
     setTimeout(() => {
-      if (email.trim() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-        sessionStorage.setItem("admin-auth", "true");
+      if (email.trim() === DEMO_ADMIN.email && password === DEMO_ADMIN.password) {
+        setStorageItem("sessionStorage", ADMIN_AUTH_STORAGE_KEY, "true");
         router.replace("/admin");
       } else {
         setError("Invalid email or password.");

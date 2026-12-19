@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
-
-const ADMIN_EMAIL = "mothukurilohith2@gmail.com";
-const ADMIN_PASSWORD = "Lohith@123";
-
-const DEMO_EMAIL = "mothukurilohith3@gmail.com";
-const DEMO_PASSWORD = "Lohith@123";
+import {
+  ADMIN_AUTH_STORAGE_KEY,
+  DEMO_ADMIN,
+  DEMO_USER,
+} from "@/lib/demo-auth";
+import { setStorageItem } from "@/lib/browser-storage";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,18 +23,18 @@ export default function LoginPage() {
     const trimmed = email.trim().toLowerCase();
 
     // Admin login
-    if (trimmed === ADMIN_EMAIL.toLowerCase()) {
-      if (password !== ADMIN_PASSWORD) {
+    if (trimmed === DEMO_ADMIN.email.toLowerCase()) {
+      if (password !== DEMO_ADMIN.password) {
         setError("Invalid email or password.");
         return;
       }
-      sessionStorage.setItem("admin-auth", "true");
+      setStorageItem("sessionStorage", ADMIN_AUTH_STORAGE_KEY, "true");
       router.replace("/admin");
       return;
     }
 
     // Regular user login
-    if (trimmed === DEMO_EMAIL.toLowerCase() && password === DEMO_PASSWORD) {
+    if (trimmed === DEMO_USER.email.toLowerCase() && password === DEMO_USER.password) {
       router.push("/exams");
       return;
     }

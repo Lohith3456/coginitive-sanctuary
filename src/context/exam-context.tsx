@@ -8,6 +8,11 @@ import {
   useMemo,
   useState,
 } from "react";
+import {
+  getStorageItem,
+  removeStorageItem,
+  setStorageItem,
+} from "@/lib/browser-storage";
 
 export type ExamId = "IELTS" | "PTE" | "TOEFL" | "GRE";
 
@@ -25,37 +30,25 @@ export function ExamProvider({ children }: { children: React.ReactNode }) {
   const [selectedExam, setSelectedExamState] = useState<ExamId | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (
-        raw === "IELTS" ||
-        raw === "PTE" ||
-        raw === "TOEFL" ||
-        raw === "GRE"
-      ) {
-        setSelectedExamState(raw);
-      }
-    } catch {
-      /* ignore */
+    const raw = getStorageItem("localStorage", STORAGE_KEY);
+    if (
+      raw === "IELTS" ||
+      raw === "PTE" ||
+      raw === "TOEFL" ||
+      raw === "GRE"
+    ) {
+      setSelectedExamState(raw);
     }
   }, []);
 
   const setSelectedExam = useCallback((exam: ExamId) => {
     setSelectedExamState(exam);
-    try {
-      localStorage.setItem(STORAGE_KEY, exam);
-    } catch {
-      /* ignore */
-    }
+    setStorageItem("localStorage", STORAGE_KEY, exam);
   }, []);
 
   const clearExam = useCallback(() => {
     setSelectedExamState(null);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* ignore */
-    }
+    removeStorageItem("localStorage", STORAGE_KEY);
   }, []);
 
   const value = useMemo(

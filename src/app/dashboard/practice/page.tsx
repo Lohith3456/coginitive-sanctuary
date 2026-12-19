@@ -75,8 +75,7 @@ function PracticeContent() {
     setSection(activeSection);
     setAnswers({});
     setStarted(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeModuleIdx, examKey]);
+  }, [activeModuleIdx, examKey, activeSection]);
 
   const examLabel = selectedExam ?? "No exam selected";
 

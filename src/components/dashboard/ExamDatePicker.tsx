@@ -1,6 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import {
+  getStorageItem,
+  removeStorageItem,
+  setStorageItem,
+} from "@/lib/browser-storage";
 
 const STORAGE_KEY = "cognitive-sanctuary-exam-date";
 
@@ -21,20 +26,18 @@ export function ExamDateCard() {
   const [draft, setDraft] = useState("");
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setExamDateState(raw);
-    } catch { /* ignore */ }
+    const raw = getStorageItem("localStorage", STORAGE_KEY);
+    if (raw) setExamDateState(raw);
   }, []);
 
   const save = (date: string) => {
     setExamDateState(date);
-    try { localStorage.setItem(STORAGE_KEY, date); } catch { /* ignore */ }
+    setStorageItem("localStorage", STORAGE_KEY, date);
   };
 
   const clear = () => {
     setExamDateState(null);
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    removeStorageItem("localStorage", STORAGE_KEY);
   };
 
   const daysLeft = examDate ? daysUntil(examDate) : null;
