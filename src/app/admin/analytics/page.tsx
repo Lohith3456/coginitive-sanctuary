@@ -23,6 +23,10 @@ const planDist = [
 ];
 
 const maxSignup = Math.max(...monthlySignups.map((m) => m.value));
+const totalPlanSubscribers = planDist.reduce(
+  (total, plan) => total + plan.count,
+  0,
+);
 
 export default function AdminAnalyticsPage() {
   return (
@@ -50,8 +54,7 @@ export default function AdminAnalyticsPage() {
           <h2 className="mb-4 text-sm font-semibold text-white">Plan Distribution</h2>
           <div className="space-y-4">
             {planDist.map((p) => {
-              const total = planDist.reduce((a, b) => a + b.count, 0);
-              const pct = Math.round((p.count / total) * 100);
+              const pct = Math.round((p.count / totalPlanSubscribers) * 100);
               return (
                 <div key={p.plan}>
                   <div className="mb-1 flex justify-between text-xs">
