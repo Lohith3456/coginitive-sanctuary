@@ -154,6 +154,11 @@ export type MatcherResultRow = {
   percent: number;
 };
 
+/**
+ * Calculates exam recommendations from the user's quiz choices.
+ * Totals the option scores for each exam, converts them to percentages,
+ * and returns the exams ordered by recommendation strength.
+ */
 export function computeMatcherResults(
   choiceIndexes: (number | null)[],
 ): MatcherResultRow[] {
