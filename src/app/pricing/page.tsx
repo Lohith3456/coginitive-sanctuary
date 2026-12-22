@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useExam } from "@/context/exam-context";
 import {
   PRICING_PLANS,
@@ -25,6 +26,7 @@ export default function PricingPage() {
             <Link href="/dashboard" className="text-brand hover:underline">
               Dashboard
             </Link>
+            <ThemeToggle />
           </nav>
         </div>
       </header>

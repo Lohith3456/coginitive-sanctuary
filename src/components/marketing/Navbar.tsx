@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Navbar() {
   return (
@@ -22,6 +23,7 @@ export function Navbar() {
           </Link>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           <Link
             href="/login"
             className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:px-3"
