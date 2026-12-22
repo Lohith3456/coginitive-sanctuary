@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { ExamId } from "@/context/exam-context";
 import { useExam } from "@/context/exam-context";
 import { ExamRecommendationQuiz } from "@/components/exams/ExamRecommendationQuiz";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { EXAMS } from "@/lib/data";
 
 export default function ExamsPage() {
@@ -32,12 +33,15 @@ export default function ExamsPage() {
           <Link href="/" className="text-lg font-bold text-[#0c2d5e]">
             Cognitive Sanctuary
           </Link>
-          <Link
-            href="/login"
-            className="text-sm font-medium text-slate-600 hover:text-brand"
-          >
-            Login
-          </Link>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <Link
+              href="/login"
+              className="text-sm font-medium text-slate-600 hover:text-brand"
+            >
+              Login
+            </Link>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">

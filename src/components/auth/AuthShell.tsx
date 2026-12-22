@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function AuthShell({
   title,
@@ -21,12 +22,15 @@ export function AuthShell({
           >
             Cognitive Sanctuary
           </Link>
-          <Link
-            href="/"
-            className="text-sm font-medium text-slate-600 hover:text-brand"
-          >
-            Back to home
-          </Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="text-sm font-medium text-slate-600 hover:text-brand"
+            >
+              Back to home
+            </Link>
+          </div>
         </div>
       </header>
       <div className="flex flex-1 items-center justify-center px-4 py-12">
